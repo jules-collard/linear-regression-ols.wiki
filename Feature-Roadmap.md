@@ -6,6 +6,7 @@
 - [ ] Hat & annihilator matrices
 - [ ] Leverages
 - [x] Variance estimation
+- [ ] Standardised residuals
 
 ## Inference
 
