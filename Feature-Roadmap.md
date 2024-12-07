@@ -1,19 +1,19 @@
 ## OLS Linear Regression
 
-- [ ] OLS Estimator (with automatic) inclusion of intercept
-- [ ] Output fitted values & residuals
-- [ ] Prediction
+- [x] OLS Estimator (with automatic) inclusion of intercept
+- [x] Output fitted values & residuals
+- [x] Prediction
 - [ ] Hat & annihilator matrices
 - [ ] Leverages
-- [ ] Variance estimation
+- [x] Variance estimation
 
 ## Inference
 
-- [ ] t-statistics, p-values & confidence intervals for coefficients
-- [ ] Testing multiple coefficients with F-statistic
+- [x] t-statistics, p-values & confidence intervals for coefficients
+- [x] Testing multiple coefficients with F-statistic
 - [ ] Testing arbitrary linear hypotheses with F-statistic
 - [ ] Confidence intervals for multiple coefficients with Bonferonni correction
-- [ ] Prediction intervals
+- [x] Prediction intervals
 - [ ] Confidence intervals for regression function $m(x)$
 
 ## ANOVA
