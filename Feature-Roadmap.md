@@ -3,10 +3,10 @@
 - [x] OLS Estimator (with automatic) inclusion of intercept
 - [x] Output fitted values & residuals
 - [x] Prediction
-- [ ] Hat & annihilator matrices
-- [ ] Leverages
+- [x] Hat & annihilator matrices
+- [x] Leverages
 - [x] Variance estimation
-- [ ] Standardised residuals
+- [x] Standardised residuals
 
 ## Inference
 
