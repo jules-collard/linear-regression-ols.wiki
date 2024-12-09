@@ -28,7 +28,7 @@
 - [ ] AIC
 - [ ] BIC
 - [ ] Stepwise variable selection
-- [x] Readable model summary
+- [ ] Readable model summary
 
 ## More techniques
 - [ ] Feasible WLS
