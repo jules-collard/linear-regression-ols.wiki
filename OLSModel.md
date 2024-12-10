@@ -37,6 +37,7 @@ The `OLSModel` class implements **Ordinary Least Squares (OLS) regression**. It 
 X = np.random.rand(100, 2)  
 y = 3 + 2 * X[:, 0] + 4 * X[:, 1] + np.random.randn(100) * 0.5
 ols = OLSModel(X, y)
+ols.fit()
 ```
 ---
 
@@ -57,7 +58,6 @@ ols = OLSModel(X, y)
 # Predicting for new data points
 X_new = np.array([[0.5, 0.5], [0.2, 0.8]])
 predictions = ols.predict(X_new)
-ols.fit()
 ```
 
 ---
@@ -127,12 +127,21 @@ leverages = ols.leverages()
 - None.
 
 #### Output:
-- None.
+- Summary table of the OLS model.
 
 #### Description:
 - Prints a summary of the OLS model, including the estimated coefficients and associated t-statistics, p-values, confidence intervals, and significance for each predictor.
 - The summary uses a significance level of 0.05 for the T-tests, with the hypothesized value $b_j$ = 0.
 - The outputted confidence intervals have a coverage level of 95%.
+
+#### Example output:
+```
+COEFFICIENT SUMMARY TABLE (Significance level 0.05)
+Variable       Estimated Coefficient    T statistic    P-value   Significant  Lower Bound  Upper Bound  Coverage Level
+Intercept      3.12061                  26.96324       0.00000   True         2.89090        3.35031      95.0
+x0             1.95073                  13.29152       0.00000   True         1.65944        2.24202      95.0
+x1             3.92736                  25.48338       0.00000   True         3.62149        4.23324      95.0
+```
 
 ---
 
