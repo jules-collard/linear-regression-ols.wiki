@@ -30,10 +30,8 @@ The `OLSModel` class implements **Ordinary Least Squares (OLS) regression**. It 
 
 #### Description:
 - Fits the OLS model to the data by computing the coefficients (`beta_hat`) using the formula:
-  \[
-  \hat{\beta} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}
-  \]
-- Computes residuals $ \mathbf{e} = \mathbf{y} - \hat{\mathbf{y}} $ and the residual sum of squares ( $\hat{\sigma}^2$).
+  $\hat{\beta} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}$
+- Computes residuals $\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}$ and the residual sum of squares ( $\hat{\sigma}^2$).
 - The model is then marked as fitted (`fitted = True`).
 
 ---
@@ -47,7 +45,7 @@ The `OLSModel` class implements **Ordinary Least Squares (OLS) regression**. It 
 - `predictions` (ndarray): Predicted values for the new data, shape `(n_new,)`.
 
 #### Description:
-- Computes the predicted values \( \hat{y} = X_{\text{new}} \hat{\beta} \), where \( \hat{\beta} \) is the fitted coefficient vector.
+- Computes the predicted values $\hat{y} = X_{\text{new}} \hat{\beta}$, where $\hat{\beta}$ is the fitted coefficient vector.
 - This method requires that the model has been fitted using `fit()`.
 
 #### Example:
@@ -69,10 +67,9 @@ predictions = ols.predict(X_new)
 
 #### Description:
 - Computes the standardized residuals:
-  \[
-  e_i^* = \frac{e_i}{\hat{\sigma} \sqrt{1 - h_i}}
-  \]
-  where \( e_i \) is the residual and \( h_i \) is the leverage for the \(i\)-th observation.
+ 
+  $$e_i^* = \frac{e_i}{\hat{\sigma} \sqrt{1 - h_i}}$$
+  where $e_i$ is the residual and $h_i$ is the leverage for the $i$-th observation.
 
 #### Example:
 ```
@@ -90,7 +87,7 @@ standardized_residuals = ols.standardized_residuals()
 - `H` (ndarray): The **Hat matrix**, with shape `(n, n)`.
 
 #### Description:
-- Computes the Hat matrix \( \mathbf{H} = \mathbf{X} (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \), which projects the observed values onto the fitted values.
+- Computes the Hat matrix $\mathbf{H} = \mathbf{X} (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T$, which projects the observed values onto the fitted values.
 - Used to assess leverage and influence of each data point.
 
 #### Example:
@@ -129,7 +126,8 @@ leverages = ols.leverages()
 
 #### Description:
 - Prints a summary of the OLS model, including the estimated coefficients and associated t-statistics, p-values, confidence intervals, and significance for each predictor.
-- The summary uses a significance level of 0.05 by default.
+- The summary uses a significance level of 0.05 for the T-tests, with the hypothesized value $b_j$ = 0.
+- The outputted confidence intervals have a coverage level of 95%.
 
 ---
 
@@ -158,11 +156,10 @@ The `OLS_Inference` class provides statistical inference methods for an OLS regr
 - `intervals` (list): A list of `ConfidenceInterval` objects, one for each coefficient in the model.
 
 #### Description:
-- Computes the confidence intervals for each coefficient \( \hat{\beta} \) based on the t-distribution:
-  \[
-  \hat{\beta}_j \pm t_{\alpha/2, n-p} \cdot \text{SE}(\hat{\beta}_j)
-  \]
-  where \( \text{SE}(\hat{\beta}_j) \) is the standard error of \( \hat{\beta}_j \).
+- Computes the confidence intervals for each coefficient $\hat{\beta}$ based on the t-distribution:
+  
+  $$\hat{\beta}_j \pm t_{\alpha/2, n-p} \cdot \text{SE}(\hat{\beta}_j)$$
+  where $\text{SE}(\hat{\beta}_j)$ is the standard error of $\hat{\beta}_j$.
 
 ---
 
@@ -172,10 +169,10 @@ The `OLS_Inference` class provides statistical inference methods for an OLS regr
 - `alpha` (float, default=0.05): The significance level for the confidence intervals.
 
 #### Output:
-- `intervals` (list): A list of `ConfidenceInterval` objects, one for each coefficient in the model, with Bonferroni correction applied.
+- `intervals` (list):  A p-dimensional confidence interval, represented as a list of `ConfidenceInterval` objects, one for each coefficient in the model, with Bonferroni correction applied.
 
 #### Description:
-- Applies the **Bonferroni correction** to the significance level by dividing \( \alpha \) by the number of coefficients \( p \) in the model.
+- Applies the **Bonferroni correction** to the significance level by dividing $\alpha$ by the number of coefficients $p$ in the model.
 - Computes the corrected confidence intervals for each coefficient.
 
 ---
@@ -190,10 +187,8 @@ The `OLS_Inference` class provides statistical inference methods for an OLS regr
 
 #### Description:
 - Computes the t-statistics for each coefficient:
-  \[
-  t_j = \frac{\hat{\beta}_j - \beta_{0,j}}{\text{SE}(\hat{\beta}_j)}
-  \]
-  where \( \beta_{0,j} \) is the hypothesized value (default is 0).
+  $$t_j = \frac{\hat{\beta}_j - \beta_{0,j}}{\text{SE}(\hat{\beta}_j)}$$
+  where $\beta_{0,j}$ is the hypothesized value (default is 0).
 
 ---
 
@@ -224,7 +219,7 @@ The `OLS_Inference` class provides statistical inference methods for an OLS regr
 - `p_value` (float): The p-value associated with the F-statistic.
 
 #### Description:
-- Performs a general F-test to test the null hypothesis \( R \hat{\beta} = r \).
+- Performs a general F-test to test the null hypothesis $R \hat{\beta} = r$.
 - Used to test multiple linear restrictions on the coefficients.
 
 ---
@@ -239,22 +234,23 @@ The `OLS_Inference` class provides statistical inference methods for an OLS regr
 - `p_value` (float): The p-value associated with the F-statistic.
 
 #### Description:
-- Performs an F-test for the null hypothesis that all coefficients except the intercept are zero (i.e., \( H_0: \beta_1 = \beta_2 = ... = \beta_p = 0 \)).
+- Performs an F-test for the null hypothesis that all coefficients except the intercept are zero (i.e., $H_0: \beta_1 = \beta_2 = ... = \beta_p = 0$).
+- This function requires the model to include an intercept.
 
 ---
 
 ### Method: `confidence_intervals_mx(X_new, alpha=0.05)`
 
 #### Input:
-- `X_new` (ndarray): The new data points for which the regression function \( m(x) \) is calculated.
+- `X_new` (ndarray): The new data points for which the regression function $m(x)$ is calculated.
 - `alpha` (float, default=0.05): The significance level for the confidence intervals.
 
 #### Output:
-- `predictions` (ndarray): The predicted values for the regression function \( m(x) \).
+- `predictions` (ndarray): The predicted values for the regression function $m(x)$.
 - `intervals` (list): A list of `ConfidenceInterval` objects for the regression function.
 
 #### Description:
-- Computes the confidence intervals for the regression function \( m(x) = \hat{\beta}_0 + \hat{\beta}_1 x_1 + \hat{\beta}_2 x_2 + ... \).
+- Computes the confidence intervals for the regression function $m(x) = X\beta...$.
 - The confidence intervals are computed considering only the variability in the regression function itself, not the residual error.
 
 ---
