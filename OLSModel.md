@@ -32,6 +32,12 @@ The `OLSModel` class implements **Ordinary Least Squares (OLS) regression**. It 
 - Computes residuals $\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}$ and the residual sum of squares ( $\hat{\sigma}^2$).
 - The model is then marked as fitted (`fitted = True`).
 
+#### Example:
+```
+X = np.random.rand(100, 2)  
+y = 3 + 2 * X[:, 0] + 4 * X[:, 1] + np.random.randn(100) * 0.5
+ols = OLSModel(X, y)
+```
 ---
 
 ### Method: `predict(X_new)`
@@ -51,6 +57,7 @@ The `OLSModel` class implements **Ordinary Least Squares (OLS) regression**. It 
 # Predicting for new data points
 X_new = np.array([[0.5, 0.5], [0.2, 0.8]])
 predictions = ols.predict(X_new)
+ols.fit()
 ```
 
 ---
