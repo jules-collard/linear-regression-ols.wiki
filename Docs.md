@@ -68,7 +68,7 @@ predictions = ols.predict(X_new)
 #### Description:
 - Computes the standardized residuals:
  
-  $$e_i^* = \frac{e_i}{\hat{\sigma} \sqrt{1 - h_i}}$$
+  $e_i^* = \frac{e_i}{\hat{\sigma} \sqrt{1 - h_i}}$
   where $e_i$ is the residual and $h_i$ is the leverage for the $i$-th observation.
 
 #### Example:
@@ -158,8 +158,8 @@ The `OLS_Inference` class provides statistical inference methods for an OLS regr
 #### Description:
 - Computes the confidence intervals for each coefficient $\hat{\beta}$ based on the t-distribution:
   
-  $$\hat{\beta}_j \pm t_{\alpha/2, n-p} \cdot \text{SE}(\hat{\beta}_j)$$
-  where $\text{SE}(\hat{\beta}_j)$ is the standard error of $\hat{\beta}_j$.
+  $\hat{\beta_j} \pm t_{\alpha/2, n-p} \cdot \text{SE}(\hat{\beta_j})$
+  where $\text{SE}(\hat{\beta_j})$ is the standard error of $\hat{\beta_j}$.
 
 ---
 
@@ -187,8 +187,8 @@ The `OLS_Inference` class provides statistical inference methods for an OLS regr
 
 #### Description:
 - Computes the t-statistics for each coefficient:
-  $$t_j = \frac{\hat{\beta}_j - \beta_{0,j}}{\text{SE}(\hat{\beta}_j)}$$
-  where $\beta_{0,j}$ is the hypothesized value (default is 0).
+  $t_j = \frac{\hat{\beta}_j - b_j}{\text{SE}(\hat{\beta}_j)}$
+  where $b_j$ is the hypothesized value (default is 0).
 
 ---
 
@@ -250,7 +250,7 @@ The `OLS_Inference` class provides statistical inference methods for an OLS regr
 - `intervals` (list): A list of `ConfidenceInterval` objects for the regression function.
 
 #### Description:
-- Computes the confidence intervals for the regression function $m(x) = X\beta...$.
+- Computes the confidence intervals for the regression function $m(x_{\text{new}}) = X_{\text{new}}\beta$.
 - The confidence intervals are computed considering only the variability in the regression function itself, not the residual error.
 
 ---
