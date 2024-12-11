@@ -13,9 +13,9 @@
 - [x] t-statistics, p-values & confidence intervals for coefficients
 - [x] Testing multiple coefficients with F-statistic
 - [x] Testing arbitrary linear hypotheses with F-statistic
-- [ ] Confidence intervals for multiple coefficients with Bonferonni correction
+- [x] Confidence intervals for multiple coefficients with Bonferonni correction
 - [x] Prediction intervals
-- [ ] Confidence intervals for regression function $m(x)$
+- [x] Confidence intervals for regression function $m(x)$
 
 ## ANOVA
 - [ ] Automatic generation of dummy/indicator variables for categorical covariates
