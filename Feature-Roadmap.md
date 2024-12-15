@@ -23,12 +23,12 @@
 
 ## Diagnostics
 - [ ] Residual plots
-- [ ] $R^2$
-- [ ] Adjusted $R^2$
+- [x] $R^2$
+- [x] Adjusted $R^2$
 - [ ] AIC
 - [ ] BIC
 - [ ] Stepwise variable selection
-- [ ] Readable model summary
+- [x] Readable model summary
 
 ## More techniques
 - [x] Feasible WLS
