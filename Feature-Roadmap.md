@@ -33,6 +33,6 @@
 ## More techniques
 - [x] Feasible WLS
 - [ ] Hold-out, leave-one-out, k-fold cross-validation
-- [ ] General aggregation
+- [x] General aggregation
 - [x] Ridge estimator
 
