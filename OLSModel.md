@@ -2,12 +2,12 @@
 
 The `OLSModel` class implements **Ordinary Least Squares (OLS) regression**. It provides methods to fit the model, predict new values, compute diagnostics, and calculate key metrics such as residuals, leverage values, and confidence intervals.
 
-### Constructor: `__init__(X, y, intercept=True)`
+### Constructor: `__init__(X, y, add_intercept=True)`
 
 #### Input:
 - `X` (ndarray): The design matrix of shape `(n, p)`, where `n` is the number of observations and `p` is the number of predictors (excluding the intercept).
 - `y` (ndarray): The target variable, with shape `(n,)`, representing the dependent variable.
-- `intercept` (bool, default=True): If `True`, an intercept column of 1s is added to `X`.
+- `add_intercept` (bool, default=True): If `True`, an intercept column of 1s is added to `X`.
 
 #### Output:
 - Initializes the OLS model with the data and coefficients set to `None`.
@@ -41,10 +41,11 @@ ols.fit()
 ```
 ---
 
-### Method: `predict(X_new)`
+### Method: `predict(X_new, add_intercept=True)`
 
 #### Input:
 - `X_new` (ndarray): New data points for which predictions are made, with shape `(n_new, p)`.
+- `add_intercept` (bool, default=True): If `True`, an intercept column of 1s is added to `X`.
 
 #### Output:
 - `predictions` (ndarray): Predicted values for the new data, shape `(n_new,)`.
