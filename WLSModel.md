@@ -39,15 +39,16 @@ The `OLSModel` class implements **Feasible Weighted Least Squares Regression**. 
 ```
 X = np.random.rand(100, 2)  
 y = 3 + 2 * X[:, 0] + 4 * X[:, 1] + np.random.randn(100) * 0.5
-ols = OLSModel(X, y)
-ols.fit()
+wls = WLSModel(X, y)
+wls.fit()
 ```
 ---
 
-### Method: `predict(X_new)`
+### Method: `predict(X_new, add_intercept=True)`
 
 #### Input:
 - `X_new` (ndarray): New data points for which predictions are made, with shape `(n_new, p)`.
+- `add_intercept` (bool, default=True): If `True`, an intercept column of 1s is added to `X_new`.
 
 #### Output:
 - `predictions` (ndarray): Predicted values for the new data, shape `(n_new,)`.
