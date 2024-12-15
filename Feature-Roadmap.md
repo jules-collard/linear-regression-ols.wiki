@@ -31,9 +31,8 @@
 - [ ] Readable model summary
 
 ## More techniques
-- [ ] Feasible WLS
+- [x] Feasible WLS
 - [ ] Hold-out, leave-one-out, k-fold cross-validation
 - [ ] General aggregation
-- [ ] Ridge estimator
-- [ ] LASSO estimator
+- [x] Ridge estimator
 
