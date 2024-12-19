@@ -31,7 +31,7 @@ The `OLSModel` class implements **Feasible Weighted Least Squares Regression**. 
 1. Perform regular OLS regression of \mathbf{y} against \mathbf{X}.
 2. Regress squared residuals $\hat{e}_i^2$ on $\mathbf{X}$
 3. Compute prediction $\hat{m}_{\sigma^2}(\mathbf{x}_i)$ of $\hat{e}_i^2$ from $\mathbf{X}$ (using model fitted in step 2)
-4. Compute WLS estimator with $\hat{\beta}_{wls}$ = (X^\top WX)^{-1}X^\top Wy$, with weights $w_i = 1/{\hat{m}_{\sigma^2}(\mathbf{x}_i)}$
+4. Compute WLS estimator with weights $w_i = 1/{\hat{m}_{\sigma^2}(\mathbf{x}_i)}$
 - Computes residuals $\hat{\mathbf{e}} = \mathbf{y} - \hat{\mathbf{y}}$
 - The model is then marked as fitted (`fitted = True`).
 
