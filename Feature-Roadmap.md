@@ -25,14 +25,14 @@
 - [ ] Residual plots
 - [x] $R^2$
 - [x] Adjusted $R^2$
-- [ ] AIC
-- [ ] BIC
-- [ ] Stepwise variable selection
+- [x] AIC
+- [x] BIC
+- [x] Stepwise variable selection
 - [x] Readable model summary
 
 ## More techniques
 - [x] Feasible WLS
-- [ ] Hold-out, leave-one-out, k-fold cross-validation
+- [x] Hold-out, leave-one-out, k-fold cross-validation
 - [x] General aggregation
 - [x] Ridge estimator
 
