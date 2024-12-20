@@ -28,6 +28,15 @@ The `VariableSelector` class implements forward and backward variable selection 
 - Retrieves the AIC and BIC from `aic`\`bic` attributes of the provided `RegressionModel` instance.
 - Computes K-fold cross-validation by first obtaining the hold-out loss estimate $\hat{\mathcal{L}}_{\mathrm{ho}}$ for each of the $K$ randomly selected folds, and then averaging out.
 
+#### Example:
+```
+# For a given set of predictors and response X, y:
+ols = regression.OLSModel(X, y)
+selector = VariableSelector(ols)
+best_forward_model_BIC = selector.forward_selection(criterion='BIC', threshold=0.5)
+best_forward_model_CV = selector.forward_selection(criterion='CV', threshold=0.5, K=10)
+```
+
 ---
 
 ### Method: `backward_selection(criterion='AIC', K=10, threshold=0)`
@@ -45,3 +54,12 @@ The `VariableSelector` class implements forward and backward variable selection 
 - Assigns a list of indices of the selected variables to the attribute `selected_covariates`.
 - Retrieves the AIC and BIC from `aic`\`bic` attributes of the provided `RegressionModel` instance.
 - Computes K-fold cross-validation by first obtaining the hold-out loss estimate $\hat{\mathcal{L}}_{\mathrm{ho}}$ for each of the $K$ randomly selected folds, and then averaging out.
+
+#### Example:
+```
+# For a given set of predictors and response X, y:
+ols = regression.OLSModel(X, y)
+selector = VariableSelector(ols)
+best_backward_model_AIC = selector.backward_selection(criterion='AIC', threshold=0)
+best_backward_model_CV = selector.backward_selection(criterion='CV', K=100) # Set K=n for Leave One Out loss estimator
+```
